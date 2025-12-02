@@ -1,0 +1,48 @@
+{
+	"FileInfo": 
+	{
+		"Type": "profile",
+		"Ver": "1.0.0"
+	},
+
+	"Sequence": 
+	{
+		"Branchs":
+		[
+			{
+				"Name": "MainBranch",
+				"Axis": 
+				{
+					"Name": "MainSpindle",
+					"StartMode": "csp",
+					"Direction": "CW"
+				},
+
+				"SeqItems": 
+				[
+					{
+						"Type": "Wait",
+						"Name": "WaitForContinue",
+						"Content": {
+							"ContinueIndex": 5
+						}
+					},
+					{
+						"Type": "Wait",
+						"Name": "WaitForTime",
+						"Content": {
+							"dWaitTime": {
+								"SourceType": 0,
+								"Key": "0x110001",
+								"DataType": 9,
+								"Var": 5000
+							}
+						}
+					}
+				]
+			}
+		]
+	}
+}
+		
+		

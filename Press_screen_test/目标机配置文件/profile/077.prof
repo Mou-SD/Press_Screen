@@ -1,0 +1,69 @@
+{
+	"FileInfo": 
+	{
+		"Type": "profile",
+		"Ver": "1.0.0"
+	},
+
+	"Sequence": 
+	{
+		"Branchs":
+		[
+			{
+				"Name": "MainBranch",
+				"Axis": 
+				{
+					"Name": "MainSpindle",
+					"StartMode": "csp",
+					"Direction": "CW"
+				},
+
+				"SeqItems": 
+				[
+					{
+						"Type": "Motion",
+						"Content":
+                        {
+							"MotionType":"PositionControl",
+							"MotionData": 
+							{
+								"PositionMoveType": 0,
+								"TargetPosition": 
+								{
+									"SourceType": 0,
+									"Key": "0x110001",
+									"DataType": 10,
+									"Var": 10
+								},
+
+								"TargetSpeed": 
+								{
+									"SourceType": 0,
+									"Key": "0x11002",
+									"DataType": 10,
+									"Var": 3
+								},
+
+								"ForceMaxLimit": 10,
+								"ForceMinLimit": -10,
+
+								"DeformCompensation": 
+								{
+									"IsEnabled": false,
+									"DeformCompensationVar": {
+										"SourceType": 0,
+										"Key": "0x110003",
+										"DataType": 0,
+										"Var": 0
+									}
+								}
+							}
+                        }
+					}
+				]
+			}
+		]
+	}
+}
+		
+		

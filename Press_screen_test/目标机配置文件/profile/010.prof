@@ -1,0 +1,107 @@
+{
+	"Profile": {
+		"Name": "1",
+		"Pset": 1,
+		"Ver": "1.0.0",
+		"Sequence": {
+			"AutoPowerOn": true,
+			"AutoPowerOff": false,
+			"Branchs": [
+				{
+					"Name": "MainBranch",
+					"Axis": {
+						"Name": "MainSpindle",
+						"StartMode": "csv",
+						"Direction": "CW"
+					},
+					"Start": 0,
+					"End": 1,
+					"SeqItems": [
+						{
+							"Type": "DatalogStart",
+							"Name": "a0",
+							"Descr": "0",
+							"IndentLevel": 0
+						},
+						{
+							"Type": "Motion",
+							"Name": "finallytighten",
+							"Descr": "0",
+							"IndentLevel": 0,
+							"Action": "ForceOpenLoop",
+							"ActionPara": {
+								"Target": {
+									"Type": "Const",
+									"DataType": "F64",
+									"Constant": 1
+								},
+								"TargetIsAbs": false,
+								"Velocity": 0.5,
+								"Limit": {
+									"Min": -30,
+									"Max": 30
+								},
+								"ResultTorque": {
+									"Min": 0,
+									"Max": 0
+								},
+								"ResultAngle": {
+									"Min": 0,
+									"Max": 10
+								},
+								"HoldTime": 3000,
+								"Timeout_mS": 6000,
+								"AngleControl": false
+							},
+							"NOKAction": {
+								"JumpRow": -1
+							}
+						},
+						{
+							"Type": "Motion",
+							"Name": "fastmove",
+							"Descr": "0",
+							"IndentLevel": 0,
+							"Action": "PostioinOpenLoop",
+							"ActionPara": {
+								"Target": {
+									"Type": "Const",
+									"DataType": "F64",
+									"Constant": -1
+								},
+								"TargetIsAbs": false,
+								"Velocity": {
+									"Type": "Const",
+									"DataType": "F64",
+									"Constant": 1
+								},
+								"Acc": {
+									"Type": "Const",
+									"DataType": "F64",
+									"Constant": 10
+								},
+								"AccTime": 1,
+								"Limit": {
+									"Min": -8,
+									"Max": 8
+								},
+								"AngleZero": true,
+								"TorqueZero": true,
+								"Timeout_mS": -1
+							},
+							"NOKAction": {
+								"JumpRow": -1
+							}
+						},
+						{
+							"Type": "DatalogEnd",
+							"Name": "a5",
+							"Descr": "0",
+							"IndentLevel": 0
+						}
+					]
+				}
+			]
+		}
+	}
+}
